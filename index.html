@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sapnak | Web Development Intern</title>
+<meta name="claude:search" content="Personal portfolio website of Sapnak, a web development intern. Sections for about, skills, three featured projects (an online clothing store, a weather dashboard and Seira) and contact. Clean, responsive single-page developer portfolio with light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f8f7f4; --surface:#ffffff; --text:#1c1b1a; --muted:#6b6862; --line:#e6e3dc;
+  --accent:#4f46e5; --accent-text:#ffffff; --chip:#eeedfb; --chip-text:#3730a3;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121214; --surface:#1c1c20; --text:#f1f0ee; --muted:#a3a09a; --line:#2e2e33;
+    --accent:#818cf8; --accent-text:#14142b; --chip:#25254a; --chip-text:#c7cbff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121214; --surface:#1c1c20; --text:#f1f0ee; --muted:#a3a09a; --line:#2e2e33;
+  --accent:#818cf8; --accent-text:#14142b; --chip:#25254a; --chip-text:#c7cbff; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-weight:700;text-decoration:none;font-size:1.05rem}
+nav{display:flex;gap:18px;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+section{padding:56px 0}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:0 0 16px}
+h2{font-size:1.6rem;margin:0 0 24px}
+h3{margin:0 0 6px;font-size:1.25rem}
+.eyebrow{color:var(--accent);font-weight:600;font-size:.9rem;margin:0 0 12px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:620px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 0;list-style:none}
+.chips li{background:var(--chip);color:var(--chip-text);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:500}
+.grid{display:grid;gap:20px;grid-template-columns:1fr}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p{margin:0;color:var(--muted)}
+.project .tag{font-size:.8rem;color:var(--accent);font-weight:600;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.project ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+.project li{margin-bottom:4px}
+.links{display:flex;gap:16px;margin-top:18px;font-weight:600;font-size:.95rem}
+.links a{color:var(--accent)}
+.skills{display:grid;gap:20px;grid-template-columns:1fr}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
+@media (min-width:720px){
+  .grid.two{grid-template-columns:1fr 1fr}
+  .grid.two .project:nth-child(3){grid-column:1/-1}
+  .skills{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Sapnak</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Web Development Intern</p>
+      <h1>Hi, I’m Sapnak. I build responsive, user-friendly websites.</h1>
+      <p class="lead">I’m a web development intern who enjoys turning ideas into clean, fast interfaces, from the React frontend to the Node.js and database behind it.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About &amp; skills</h2>
+      <p class="lead">I’m looking for an internship where I can learn from experienced developers and contribute to real products. I care about responsive layouts, readable code, and a smooth experience on every screen size.</p>
+      <div class="skills">
+        <div class="card"><h3>Frontend</h3><p>HTML, CSS, JavaScript, React.js, Tailwind CSS, responsive design</p></div>
+        <div class="card"><h3>Backend</h3><p>Node.js, Express.js, REST APIs, JWT authentication</p></div>
+        <div class="card"><h3>Database &amp; tools</h3><p>PostgreSQL, Git, GitHub, VS Code, Postman</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Featured projects</h2>
+      <div class="grid two">
+
+        <article class="card project">
+          <p class="tag">Full-stack · Dissertation project</p>
+          <h3>TrendKart: online clothing store</h3>
+          <p>A responsive e-commerce platform where customers browse, search and filter clothing, manage a cart, and pay online, while admins manage products, stock and orders.</p>
+          <ul>
+            <li>Reusable React components styled with Tailwind CSS for mobile, tablet and desktop</li>
+            <li>Node.js and Express REST API with a PostgreSQL database</li>
+            <li>Secure login with JWT and bcrypt password hashing</li>
+            <li>Payment gateway integration with backend verification before orders are confirmed</li>
+            <li>Admin panel for products, inventory, users and orders</li>
+          </ul>
+          <ul class="chips">
+            <li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>JWT</li>
+          </ul>
+          <div class="links"><a href="#">Live demo</a><a href="#">GitHub</a></div>
+        </article>
+
+        <article class="card project">
+          <p class="tag">Frontend · API project</p>
+          <h3>WeatherNow: weather dashboard</h3>
+          <p>A clean weather app that lets users search any city and see current conditions and a multi-day forecast at a glance.</p>
+          <ul>
+            <li>Fetches live data from a public weather API with JavaScript</li>
+            <li>Loading and error states for failed searches</li>
+            <li>Remembers recent searches for quick access</li>
+            <li>Mobile-first layout that adapts to any screen</li>
+          </ul>
+          <ul class="chips">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>REST API</li>
+          </ul>
+          <div class="links"><a href="#">Live demo</a><a href="#">GitHub</a></div>
+        </article>
+
+        <article class="card project">
+          <p class="tag">Web project</p>
+          <h3>Seira</h3>
+          <p>A web project built with a focus on clean design and a smooth experience on every device. Replace this text with a short description of what Seira does and who it is for.</p>
+          <ul>
+            <li>Responsive layout that works on phones, tablets and desktops</li>
+            <li>Add your key feature here</li>
+            <li>Add another feature or result here</li>
+          </ul>
+          <ul class="chips">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+          </ul>
+          <div class="links"><a href="#">Live demo</a><a href="#">GitHub</a></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="card" style="text-align:center">
+        <h2 style="margin-bottom:12px">Let’s work together</h2>
+        <p style="margin:0 auto 22px;max-width:480px">I’m open to web development internships. Send me a message and I’ll get back to you soon.</p>
+        <div class="btns" style="justify-content:center">
+          <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
+          <a class="btn" href="#">LinkedIn</a>
+          <a class="btn" href="#">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Sapnak. Built with HTML and CSS.</div></footer>
+</body>
+</html>
